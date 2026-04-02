@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Dictionary of Color Combinations</title>
+    <meta name="description" content="Interactive Bento Grid inspired by Sanzo Wada's A Dictionary of Color Combinations (1918).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="harmony-overlay" class="harmony-overlay"></div>
+    <div class="content-wrapper">
+        <header class="app-header">
+            <h1 class="title">配色事典</h1>
+            <h2 class="subtitle">A Dictionary of<br>Color Combinations</h2>
+            <p class="description">Inspired by Sanzo Wada (1918) &mdash; Interactive Bento Grid</p>
+        </header>
+
+        <main>
+            <!-- Filter Bar -->
+            <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by color count">
+                <!-- All: 2x2 grid icon -->
+                <button class="filter-btn active" data-filter="all" id="filter-all" aria-label="Show all">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <rect x="0" y="0" width="6" height="6" rx="1.5"/>
+                        <rect x="8" y="0" width="6" height="6" rx="1.5"/>
+                        <rect x="0" y="8" width="6" height="6" rx="1.5"/>
+                        <rect x="8" y="8" width="6" height="6" rx="1.5"/>
+                    </svg>
+                </button>
+
+                <!-- 2-color: 2 dots -->
+                <button class="filter-btn" data-filter="2" id="filter-2" aria-label="2 colors">
+                    <span class="filter-dots">
+                        <span class="dot"></span><span class="dot"></span>
+                    </span>
+                </button>
+
+                <!-- 3-color: 3 dots -->
+                <button class="filter-btn" data-filter="3" id="filter-3" aria-label="3 colors">
+                    <span class="filter-dots">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    </span>
+                </button>
+
+                <!-- 4-color: 4 dots -->
+                <button class="filter-btn" data-filter="4" id="filter-4" aria-label="4 colors">
+                    <span class="filter-dots">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    </span>
+                </button>
+
+                <div class="filter-bar-right">
+                    <!-- Shuffle: arrow only -->
+                    <button class="randomize-btn" id="randomize-btn" aria-label="Shuffle palettes" title="Shuffle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"/>
+                            <line x1="4" y1="20" x2="21" y2="3"/>
+                            <polyline points="21 16 21 21 16 21"/>
+                            <line x1="15" y1="15" x2="21" y2="21"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="bento-grid" class="bento-grid">
+                <!-- Tiles will be dynamically injected here -->
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast">Copied to clipboard</div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
